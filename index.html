@@ -16,60 +16,56 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-v1); color: var(--text-v1); margin: 0; padding: 0; transition: 0.3s; }
         body.v2-active { background-color: var(--bg-v2); color: var(--text-v2); }
-        
+
         .nav-tabs { display: flex; background: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .v2-active .nav-tabs { background: #1a1a1a; border-bottom: 1px solid var(--border-v2); }
         .tab-btn { flex: 1; text-align: center; padding: 15px 0; font-size: 0.9rem; font-weight: 800; color: #bbb; cursor: pointer; border-bottom: 3px solid transparent; }
         .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
         .tab-btn.ai-active { color: var(--ai-yellow); border-bottom-color: var(--ai-yellow); }
-        
+
         .tab-page { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
         .tab-page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
+
         .container { max-width: 500px; margin: auto; }
         h1 { font-size: 1.4rem; color: var(--primary); margin: 15px 0 25px; text-align: center; font-weight: 800; }
-        
+
         .tag-sticker { position: absolute; top: 0; left: 0; padding: 4px 12px; font-size: 10px; font-weight: 900; border-bottom-right-radius: 12px; text-transform: uppercase; letter-spacing: 1px; }
         .v1-card, .v2-card { position: relative; padding: 38px 22px 22px !important; border-radius: 20px; margin-bottom: 20px; overflow: hidden; }
         .v1-card { background: white; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
         .v1-tag { background: var(--primary); color: #fff; }
         .v2-card { background: var(--card-v2); border: 1px solid var(--border-v2); color: var(--text-v2); }
         .v2-tag { background: var(--ai-yellow); color: #000; }
-        
+
         label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 6px; color: #888; }
         input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; font-size: 16px; border: 1.5px solid #f0f0f0; background: #fafafa; color: #333; }
         .v2-active input, .v2-active select, .v2-active textarea { background: rgba(255,255,255,0.05) !important; border: 1px solid var(--border-v2) !important; color: #fff !important; }
-        
+
         .btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; }
         .btn-primary { background: var(--blue); color: white; }
         .btn-secondary { background: var(--secondary); color: white; }
-        
-        .food-item { border-bottom: 1px solid #f5f5f5; padding: 16px 4px; display: flex; justify-content: space-between; align-items: center; }
+
+        .food-item { border-bottom: 1px solid #f5f5f5; padding: 16px 4px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
         .v2-active .food-item { border-bottom-color: var(--border-v2); }
         .status-badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; height: 18px; display: inline-flex; align-items: center; }
         .bg-eating { background-color: #e8f5e9; color: #2e7d32; }
         .bg-stock { background-color: #e3f2fd; color: #1976d2; }
         .bg-done { background-color: rgba(255,255,255,0.05); color: #888; }
         .price-tag { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
-        
+
         #memoModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:2000; justify-content:center; align-items:flex-end; backdrop-filter: blur(4px); }
-
         .modal-content { background:white; padding:25px; border-radius:24px 24px 0 0; width:100%; max-width:500px; color: #333; animation: slideUp 0.3s ease; }
-
         .v2-active .modal-content { background: var(--card-v2); color: #fff; }
-
         .modal-content textarea { min-height: 100px; font-family: 'Courier New', Courier, monospace; font-size: 13px; margin-top: 10px; line-height: 1.5; white-space: pre; }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         .expand-btn { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px dashed var(--border-v2); color: var(--ai-yellow); border-radius: 12px; font-size: 12px; margin-top: 10px; cursor: pointer; }
         .warning-text { color: var(--danger) !important; font-weight: 800 !important; }
 
-        /* AI 建議框專用樣式 */
         .ai-recommendation-box {
-            background: #fff9f4; 
-            border: 1.5px solid #ffe0b2; 
-            padding: 16px; 
-            border-radius: 18px; 
+            background: #fff9f4;
+            border: 1.5px solid #ffe0b2;
+            padding: 16px;
+            border-radius: 18px;
             margin-bottom: 20px;
             position: relative;
             box-shadow: 0 4px 12px rgba(210, 105, 30, 0.08);
@@ -90,7 +86,9 @@
             background: var(--ai-yellow);
             color: #000;
         }
-        
+
+        .filter-mini-btn { border: none; background: none; font-size: 10px; padding: 4px 8px; border-radius: 6px; cursor: pointer; color: #888; font-weight: 700; }
+        .filter-mini-btn.active { background: white; color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
     </style>
 </head>
 <body id="main-body">
@@ -101,7 +99,7 @@
             <div id="modalTitle" style="font-size: 18px; font-weight: 900;">品項名稱</div>
             <div id="modalSubTitle" style="font-size: 11px; color: #aaa;">EDIT DETAILS</div>
         </div>
-        
+
         <div style="display: flex; flex-direction: column; gap: 12px;">
             <div>
                 <label style="font-size: 11px; color: var(--primary); font-weight: 800;">品名 / 口味</label>
@@ -127,7 +125,7 @@
 
         <div style="display: flex; gap: 8px; margin-top: 25px;">
             <button id="modalSaveBtn" class="btn btn-primary" style="flex: 2;">儲存變更</button>
-            <button id="deleteBtn" style="flex: 1; background: #fff5f5; color: #ff5252; border: 1px solid #ffebeb; border-radius: 12px; font-weight: 800;">刪除</button>
+            <button id="deleteBtn" style="flex: 1; background: #fff5f5; color: #ff5252; border: 1px solid #ffebeb; border-radius: 12px; font-weight: 800; cursor: pointer;">刪除</button>
         </div>
         <div style="text-align: center; margin-top: 15px;">
             <span onclick="closeModal()" style="color: #bbb; font-size: 12px; cursor: pointer;">取消返回</span>
@@ -142,7 +140,7 @@
 </nav>
 
 <div class="container">
-    
+
     <div id="page-v1" class="tab-page active">
         <div class="v1-card">
             <div class="tag-sticker v1-tag">New Purchase</div>
@@ -163,7 +161,7 @@
 
         <div class="v1-card">
             <div class="tag-sticker v1-tag">Feeding Control</div>
-            <div id="ai-suggestion-area" class="ai-recommendation-box">
+            <div id="v1-ai-suggestion-area" class="ai-recommendation-box">
                 <div style="font-size: 16px; font-weight: 900; color: #d2691e; margin-bottom: 8px;">✨Top Recommendation✨</div>
                 <div id="ai-rec-content">計算推薦中...</div>
             </div>
@@ -180,62 +178,55 @@
         </div>
     </div>
 
-  <div id="page-v3" class="tab-page">
+    <div id="page-v3" class="tab-page">
         <div class="v1-card">
             <div class="tag-sticker v1-tag" style="background: #7986cb;">RANK</div>
-            <div id="ai-suggestion-area" class="ai-recommendation-box" style="background: white;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                      <div id="treat-ai-filter" style="display: flex; gap: 4px; background: rgba(0,0,0,0.05); padding: 2px; border-radius: 8px;">
-                          <button onclick="setTreatFilter('can')" id="f-can" class="filter-mini-btn">罐頭</button>
-                          <button onclick="setTreatFilter('snack')" id="f-snack" class="filter-mini-btn">零食</button>
-                      </div>
-                  </div>
-                  <div id="treat-ai-rec">分析中...</div>
-              </div>
-        </div>
-
-      
-
-      <div class="v1-card">
-          <div class="tag-sticker v1-tag" style="background: #7986cb;">Add Treats</div>
-          <div style="display:flex; gap:10px; margin-bottom:12px;">
-              <div style="flex:3.5">
-                  <label>類型</label>
-                  <select id="treat-type">
-                      <option value="can">罐頭</option>
-                      <option value="snack">零食</option>
-                  </select>
-              </div>
-              <div style="flex:6.5"><label>品名</label><input type="text" id="treat-name"></div>
-          </div>
-          <div style="display:flex; gap:10px; margin-bottom:12px;">
-              <div style="flex:1"><label>數量</label><input type="number" id="treat-count" placeholder="1"></div>
-              <div style="flex:1.5"><label>有效期限</label><input type="text" id="treat-expiry" inputmode="numeric" onkeyup="formatDate(this)" placeholder="2026/12/31"></div>
-          </div>
-          <button class="btn btn-primary" style="background:#5c6bc0; margin-top:15px;" onclick="addTreat()">加入點心庫存</button>
-      </div>
-
-      <div class="v1-card">
-          <div class="tag-sticker v1-tag" style="background: #9fa8da;">Treats Stock</div>
-          <div id="treatList"></div>
-      </div>
-
-      <div class="v1-card">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="tag-sticker" style="background: #90a4ae;">History</div>
-            <div style="display: flex; gap: 15px;">
-                <span onclick="clearTreatHistory()" style="color: #bbb; font-size: 12px; cursor: pointer;">清除</span>
-                <span onclick="toggleTreatArchive()" id="treat-archive-toggle" style="color: var(--primary); font-size: 12px; font-weight: 800; cursor: pointer;">展開</span>
+            <div id="v3-ai-suggestion-area" class="ai-recommendation-box" style="background: white;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div id="treat-ai-filter" style="display: flex; gap: 4px; background: rgba(0,0,0,0.05); padding: 2px; border-radius: 8px;">
+                        <button onclick="setTreatFilter('can')" id="f-can" class="filter-mini-btn">罐頭</button>
+                        <button onclick="setTreatFilter('snack')" id="f-snack" class="filter-mini-btn active">零食</button>
+                    </div>
+                </div>
+                <div id="treat-ai-rec">分析中...</div>
             </div>
         </div>
-        <div id="treatArchiveList" style="display: none; margin-top: 15px;"></div>
-    </div>
-</div>
 
-  <style>
-      .filter-mini-btn { border: none; background: none; font-size: 10px; padding: 4px 8px; border-radius: 6px; cursor: pointer; color: #888; font-weight: 700; }
-      .filter-mini-btn.active { background: white; color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-  </style>
+        <div class="v1-card">
+            <div class="tag-sticker v1-tag" style="background: #7986cb;">Add Treats</div>
+            <div style="display:flex; gap:10px; margin-bottom:12px;">
+                <div style="flex:3.5">
+                    <label>類型</label>
+                    <select id="treat-type">
+                        <option value="can">罐頭</option>
+                        <option value="snack">零食</option>
+                    </select>
+                </div>
+                <div style="flex:6.5"><label>品名</label><input type="text" id="treat-name"></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:12px;">
+                <div style="flex:1"><label>數量</label><input type="number" id="treat-count" placeholder="1"></div>
+                <div style="flex:1.5"><label>有效期限</label><input type="text" id="treat-expiry" inputmode="numeric" onkeyup="formatDate(this)" placeholder="2026/12/31"></div>
+            </div>
+            <button class="btn btn-primary" style="background:#5c6bc0; margin-top:15px;" onclick="addTreat()">加入點心庫存</button>
+        </div>
+
+        <div class="v1-card">
+            <div class="tag-sticker v1-tag" style="background: #9fa8da;">Treats Stock</div>
+            <div id="treatList"></div>
+        </div>
+
+        <div class="v1-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="tag-sticker" style="background: #90a4ae;">History</div>
+                <div style="display: flex; gap: 15px;">
+                    <span onclick="clearTreatHistory()" style="color: #bbb; font-size: 12px; cursor: pointer;">清除</span>
+                    <span onclick="toggleTreatArchive()" id="treat-archive-toggle" style="color: var(--primary); font-size: 12px; font-weight: 800; cursor: pointer;">展開</span>
+                </div>
+            </div>
+            <div id="treatArchiveList" style="display: none; margin-top: 15px;"></div>
+        </div>
+    </div>
 
     <div id="page-v2" class="tab-page">
         <div class="v2-card">
@@ -290,29 +281,22 @@
 
 <script>
     let db = JSON.parse(localStorage.getItem('dogFoodMobileDB') || '[]');
-    let isArchiveExpanded = false;
-
-    // --- 核心導覽與顯示 ---
+    let isTreatArchiveExpanded = false;
+    let currentTreatFilter = 'snack';
 
     function isValidDateCheck(dateStr) {
-    if (!dateStr || dateStr.length < 10) return { valid: false };
-    
-    const parts = dateStr.split('/');
-    const y = parseInt(parts[0]);
-    const m = parseInt(parts[1]);
-    const d = parseInt(parts[2]);
-
-    const testDate = new Date(y, m - 1, d);
-
-    // 核心邏輯：如果 JS 幫你進位了（例如 02/31 變成 03/03），
-    // 那麼 testDate 的月份就不會等於你輸入的 m - 1
-    if (testDate.getFullYear() !== y || testDate.getMonth() !== m - 1 || testDate.getDate() !== d) {
-        return { valid: false, msg: "日期不存在" };
+        if (!dateStr || dateStr.length < 10) return { valid: false };
+        const parts = dateStr.split('/');
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        const d = parseInt(parts[2], 10);
+        const testDate = new Date(y, m - 1, d);
+        if (testDate.getFullYear() !== y || testDate.getMonth() !== m - 1 || testDate.getDate() !== d) {
+            return { valid: false, msg: "日期不存在" };
+        }
+        return { valid: true };
     }
-    return { valid: true };
-}
 
-    
     function showTab(tab) {
         ['page-v1', 'page-v2', 'page-v3'].forEach(p => document.getElementById(p).classList.remove('active'));
         ['btn-v1', 'btn-v2', 'btn-v3'].forEach(b => {
@@ -333,40 +317,39 @@
         if (tab === 'v3') updateTreatAI();
     }
 
-function formatDate(obj) {
-    let v = obj.value.replace(/\D/g, '').substring(0, 8);
-    if (v.length > 4 && v.length <= 6) {
-        v = v.substring(0, 4) + '/' + v.substring(4);
-    } else if (v.length > 6) {
-        v = v.substring(0, 4) + '/' + v.substring(4, 6) + '/' + v.substring(6);
-    }
-    obj.value = v;
+    function formatDate(obj) {
+        let v = obj.value.replace(/\D/g, '').substring(0, 8);
+        if (v.length > 4 && v.length <= 6) {
+            v = v.substring(0, 4) + '/' + v.substring(4);
+        } else if (v.length > 6) {
+            v = v.substring(0, 4) + '/' + v.substring(4, 6) + '/' + v.substring(6);
+        }
+        obj.value = v;
 
-    // 當輸入滿 8 碼時，立即進行閃電檢查
-    if (v.length === 10) {
-        const check = isValidDateCheck(v);
-        if (!check.valid) {
-            obj.style.color = "red"; // 錯誤時文字變紅
-            // 這裡可以選擇是否要 alert，或是在旁邊顯示小字
+        if (v.length === 8) {
+            const formatted = v.substring(0, 4) + '/' + v.substring(4, 6) + '/' + v.substring(6);
+            const check = isValidDateCheck(formatted);
+            obj.style.color = check.valid ? "inherit" : "red";
+        } else if (v.length === 10) {
+            const check = isValidDateCheck(v);
+            obj.style.color = check.valid ? "inherit" : "red";
         } else {
-            obj.style.color = "inherit"; // 正常則恢復顏色
+            obj.style.color = "inherit";
         }
     }
-}
 
     function getTodayStr() {
         const d = new Date();
         return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // --- 運算邏輯 (主食部分) ---
     function getDailyUsage() {
         const doneList = db.filter(i => i.status === '已吃完' && i.openDate && i.finishDate && !i.category);
-        if(doneList.length === 0) return 150;
+        if (doneList.length === 0) return 150;
         let total = 0;
         doneList.forEach(i => {
             const diff = (new Date(i.finishDate.replace(/\//g, '-')) - new Date(i.openDate.replace(/\//g, '-'))) / 86400000;
-            if(diff > 0) total += (i.weightKg * 1000) / diff;
+            if (diff > 0) total += (i.weightKg * 1000) / diff;
         });
         return total / doneList.length;
     }
@@ -378,31 +361,24 @@ function formatDate(obj) {
         return Math.max(0, item.weightKg - (daysPassed * dailyG / 1000));
     }
 
-    function calculateFutureFinish(days) {
-        const d = new Date(); d.setDate(d.getDate() + days);
-        return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+    function getProteinGroup(flavor) {
+        if (!flavor) return "OTHER";
+        const text = flavor.toLowerCase();
+        const mapping = [
+            { key: "雞肉", match: /雞|火雞|chicken|鳥/ },
+            { key: "牛肉", match: /牛|beef/ },
+            { key: "魚類", match: /魚|鱉|鮭|鱈|鮪|旗|鯡|鯖|salmon|fish|tuna|cod/ },
+            { key: "羊肉", match: /羊|lamb|mutton/ },
+            { key: "鴨肉", match: /鴨|duck/ },
+            { key: "鹿肉", match: /鹿|venison/ }
+        ];
+        const found = mapping.find(m => m.match.test(text));
+        return found ? found.key : "其他";
     }
 
-    // 1. 定義蛋白質大類（你唯一需要維護的清單）
-function getProteinGroup(flavor) {
-    if (!flavor) return "OTHER";
-    const text = flavor.toLowerCase();
-    const mapping = [
-        { key: "雞肉", match: /雞|火雞|chicken|鳥/ },
-        { key: "牛肉", match: /牛|beef/ },
-        { key: "魚類", match: /魚|鱉|鮭|鱈|鮪|旗|鯡|鯖|salmon|fish|tuna|cod/ },
-        { key: "羊肉", match: /羊|lamb|mutton/ },
-        { key: "鴨肉", match: /鴨|duck/ },
-        { key: "鹿肉", match: /鹿|venison/ }
-    ];
-    const found = mapping.find(m => m.match.test(text));
-    return found ? found.key : "其他";
-}
-
-// 2. AI 評分核心
-function updateAIRecommendation() {
+    function updateAIRecommendation() {
         const stocks = db.filter(i => i.status === '庫存' && !i.category);
-        const area = document.getElementById('ai-suggestion-area');
+        const area = document.getElementById('v1-ai-suggestion-area');
         if (stocks.length === 0) { area.style.display = 'none'; return; }
         area.style.display = 'block';
 
@@ -415,15 +391,14 @@ function updateAIRecommendation() {
             let reasons = [];
             const group = getProteinGroup(item.flavor);
             const expiryDate = new Date(item.expiry.replace(/\//g, '-'));
-            
-            // 邏輯 1: 效期優先
+
             const daysToFinish = (item.weightKg * 1000) / dailyG;
-            const estFinishDate = new Date(); estFinishDate.setDate(estFinishDate.getDate() + daysToFinish);
+            const estFinishDate = new Date();
+            estFinishDate.setDate(estFinishDate.getDate() + daysToFinish);
             if (estFinishDate > expiryDate) { score += 5000; reasons.push("‼️有過期風險"); }
 
-            // 邏輯 2: 輪替
             if (lastGroup && group === lastGroup) score -= 1000;
-            else { score += 500; if(lastGroup) reasons.push(`🚫避重複(${lastGroup})`); }
+            else { score += 500; if (lastGroup) reasons.push(`🚫避重複(${lastGroup})`); }
 
             return { item, score, reasons, group };
         }).sort((a, b) => b.score - a.score);
@@ -436,17 +411,16 @@ function updateAIRecommendation() {
         `;
     }
 
-// --- 零食與罐頭專用邏輯 (V3) ---
     function addTreat() {
         const type = document.getElementById('treat-type').value;
-        const name = document.getElementById('treat-name').value;
-        const count = parseInt(document.getElementById('treat-count').value);
+        const name = document.getElementById('treat-name').value.trim();
+        const count = parseInt(document.getElementById('treat-count').value, 10);
         const expiry = document.getElementById('treat-expiry').value;
-            if (!name || isNaN(count) || expiry.length < 10) return alert("請填寫品名、數量與效期");
+        if (!name || isNaN(count) || expiry.length < 10) return alert("請填寫品名、數量與效期");
         const check = isValidDateCheck(expiry);
-            if (!check.valid) {
-                return alert("⚠️ 效期錯誤：請確認點心效期是否正確（YYYY/MM/DD）");
-            }
+        if (!check.valid) {
+            return alert("⚠️ 效期錯誤：請確認點心效期是否正確（YYYY/MM/DD）");
+        }
         db.push({ id: Date.now(), category: type, brand: name, remainCount: count, totalCount: count, expiry: expiry, status: '庫存', memo: "" });
         saveAndRender();
         ['treat-name', 'treat-count', 'treat-expiry'].forEach(id => document.getElementById(id).value = '');
@@ -454,536 +428,454 @@ function updateAIRecommendation() {
 
     function consumeTreat(id, amount) {
         const item = db.find(i => i.id == id);
-        if (item.remainCount >= amount) {
-            item.remainCount -= amount;
-            if (item.remainCount <= 0) { item.status = '已吃完'; item.finishDate = getTodayStr(); }
-            saveAndRender();
+        if (!item) return;
+        const nextCount = item.remainCount - amount;
+        item.remainCount = Math.max(0, nextCount);
+        if (item.remainCount <= 0) {
+            item.status = '已吃完';
+            item.finishDate = getTodayStr();
         }
+        saveAndRender();
     }
 
-function updateTreatAI() {
-    let treats = db.filter(i => i.status === '庫存' && i.category);
-    if (currentTreatFilter !== 'all') treats = treats.filter(i => i.category === currentTreatFilter);
-    
-    const recArea = document.getElementById('treat-ai-rec');
-    if (!treats.length) { 
-        recArea.innerHTML = `<div style="text-align:center; padding:20px; color:#999; font-size:12px;">該類別目前無庫存 ✨</div>`; 
-        return; 
+    function setTreatFilter(type) {
+        currentTreatFilter = type;
+        document.querySelectorAll('.filter-mini-btn').forEach(btn => btn.classList.remove('active'));
+        const targetBtn = document.getElementById(`f-${type}`);
+        if (targetBtn) targetBtn.classList.add('active');
+        updateTreatAI();
     }
 
-    const scored = treats.map(item => {
-        const daysLeft = (new Date(item.expiry.replace(/\//g, '-')) - new Date()) / 86400000;
-        const pressure = item.remainCount / Math.max(daysLeft, 1);
-        return { item, pressure, daysLeft };
-    }).sort((a, b) => b.pressure - a.pressure);
+    function updateTreatAI() {
+        const treats = db.filter(i => i.status !== '已吃完' && i.category === currentTreatFilter);
+        const recArea = document.getElementById('treat-ai-rec');
+        if (!recArea) return;
 
-    let html = `<div style="display: flex; flex-direction: column; gap: 10px;">`;
-    scored.slice(0, 3).forEach((entry) => {
-        const isUrgent = entry.daysLeft < 45 || entry.pressure > 0.4;
-        const color = isUrgent ? '#ff5252' : '#7986cb';
-        const icon = entry.item.category === 'can' ? '🥫' : '🦴';
-        
-        html += `
-            <div style="background:#ededc7; padding: 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative;">
-                <div onclick="scrollToTreat(${entry.item.id})" style="cursor: pointer;">
+        if (treats.length === 0) {
+            const typeName = currentTreatFilter === 'can' ? '罐頭' : '零食';
+            recArea.innerHTML = `<div style="text-align:center; padding:15px; color:#999; font-size:12px;">目前沒有${typeName}庫存 ✨</div>`;
+            return;
+        }
+
+        const scored = treats.map(item => {
+            const expStr = item.expiry ? item.expiry.replace(/\//g, '-') : "";
+            const targetDate = new Date(expStr);
+            let daysLeft = 999;
+            if (!isNaN(targetDate.getTime())) {
+                daysLeft = (targetDate - new Date()) / 86400000;
+            }
+            const pressure = item.remainCount / Math.max(daysLeft, 1);
+            return { item, pressure, daysLeft };
+        }).sort((a, b) => b.pressure - a.pressure);
+
+        let html = `<div style="display: flex; flex-direction: column; gap: 10px;">`;
+        scored.slice(0, 3).forEach((entry) => {
+            const isUrgent = entry.daysLeft < 45 || entry.pressure > 0.4;
+            const color = isUrgent ? '#ff5252' : '#7986cb';
+            const icon = currentTreatFilter === 'can' ? '🥫' : '🦴';
+
+            html += `
+                <div style="background: rgba(255, 247, 5, 0.05); padding: 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                        <div style="flex: 1;">
+                        <div onclick="scrollToTreat(${entry.item.id})" style="flex: 1; cursor: pointer;">
                             <b style="font-size: 14px; display:block; margin-bottom:2px;">${icon} ${entry.item.brand}</b>
                             <span style="font-size: 11px; color: #999;">效期剩 ${Math.round(entry.daysLeft)} 天 / 剩 ${entry.item.remainCount} 份</span>
                         </div>
                         <div style="text-align:right;">
                             <span style="font-size: 10px; background: ${isUrgent ? '#ffebee' : '#f0f2f5'}; color: ${color}; padding: 2px 6px; border-radius: 4px; font-weight:800;">
-                                ${isUrgent ? '優先消耗' : '建議消耗'}
+                                ${isUrgent ? '優先消耗' : '建議'}
                             </span>
                         </div>
                     </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f9f9f9;">
+                        <button onclick="consumeTreat(${entry.item.id}, 1)" style="border: 1px solid #eee; background: #fff; color: #666; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700; cursor: pointer;">-1</button>
+                        ${currentTreatFilter === 'can' ? `<button onclick="consumeTreat(${entry.item.id}, 3)" style="border: 1px solid #e3f2fd; background: #e3f2fd; color: #1976d2; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700; cursor: pointer;">-3</button>` : ''}
+                        <button onclick="openMemo(${entry.item.id})" style="border: 1px solid #eee; background: #fff; color: #aaa; font-size: 11px; padding: 4px 8px; border-radius: 6px; cursor: pointer;">詳情</button>
+                    </div>
                 </div>
+            `;
+        });
+        recArea.innerHTML = html + `</div>`;
+    }
 
-                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f9f9f9;">
-                    <button onclick="consumeTreat(${entry.item.id}, 1)" style="border: 1px solid #eee; background: #fff; color: #666; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700;">
-                        消耗 -1
-                    </button>
-                    ${entry.item.category === 'can' ? `
-                    <button onclick="consumeTreat(${entry.item.id}, 3)" style="border: 1px solid #e3f2fd; background: #e3f2fd; color: #1976d2; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700;">
-                        消耗 -3
-                    </button>` : ''}
-                    <button onclick="openMemo(${entry.item.id})" style="border: 1px solid #eee; background: #fff; color: #aaa; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
-                        詳情
-                    </button>
-                </div>
-            </div>
-        `;
-    });
-    html += `</div>`;
-    recArea.innerHTML = html;
-}
-    
-let currentTreatFilter = 'snack'; // 預設改為顯示「罐頭」
+    function saveAndRender() {
+        localStorage.setItem('dogFoodMobileDB', JSON.stringify(db));
+        const today = new Date();
 
-function setTreatFilter(type) {
-    currentTreatFilter = type;
-    // 更新按鈕樣式
-    document.querySelectorAll('.filter-mini-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(`f-${type}`).classList.add('active');
-    // 重新運行分析
-    updateTreatAI();
-}
+        const stocks = db.filter(i => i.status === '庫存' && !i.category);
+        document.getElementById('stockSelect').innerHTML = stocks.length ?
+            stocks.map(i => {
+                const label = i.flavor ? `${i.flavor} (${i.brand})` : i.brand;
+                return `<option value="${i.id}">${label} - ${i.expiry}</option>`;
+            }).join('') : '<option value="">無庫存</option>';
 
-function saveAndRender() {
-    localStorage.setItem('dogFoodMobileDB', JSON.stringify(db));
-    const dailyG = getDailyUsage();
-    const today = new Date();
-
-    // 1. 主食下拉選單
-    const stocks = db.filter(i => i.status === '庫存' && !i.category);
-document.getElementById('stockSelect').innerHTML = stocks.length ? 
-    stocks.map(i => {
-        // 優先顯示口味，如果沒填口味則顯示品牌
-        const label = i.flavor ? `${i.flavor} (${i.brand})` : i.brand;
-        return `<option value="${i.id}">${label} - ${i.expiry}</option>`;
-    }).join('') : '<option value="">無庫存</option>';
-
-    // 2. 核心渲染組件 (renderItem)
         const renderItem = (i) => {
-        const isDone = i.status === '已吃完';
-        
-        // --- 點心類渲染 (TREAT STOCK & 歷史區) ---
-        if (i.category) { 
-            const daysLeft = Math.round((new Date(i.expiry.replace(/\//g, '-')) - today) / 86400000);
-            const progress = (i.remainCount / i.totalCount) * 100;
-            const icon = i.category === 'can' ? '🥫' : '🦴'; // 根據類別定義圖示
+            const isDone = i.status === '已吃完';
 
-            return `
-                <div class="food-item" style="${isDone ? 'opacity:0.6;' : ''}" onclick="openMemo(${i.id})">
-                    <div style="flex:1; padding-right:10px;">
-                        <div style="display:flex; align-items:center; gap:6px;">
-                            <span style="font-size: 1.1rem; flex-shrink: 0;">${icon}</span>
-                            
-                            <b style="font-size:1rem; color:${!isDone && daysLeft < 30 ? 'var(--danger)' : 'inherit'}; line-height: 1.2;">
-                                ${i.brand}
-                            </b>
-                            
-                            <span class="status-badge" style="font-size: 9px; white-space: nowrap; background:${i.category==='can'?'#e3f2fd':'#fff3e0'}; color:${i.category==='can'?'#1976d2':'#ef6c00'}; padding: 1px 5px;">
-                                ${i.category === 'can' ? '罐頭' : '零食'}
-                            </span>
+            if (i.category) {
+                const daysLeft = Math.round((new Date(i.expiry.replace(/\//g, '-')) - today) / 86400000);
+                const progress = i.totalCount ? (i.remainCount / i.totalCount) * 100 : 0;
+                const icon = i.category === 'can' ? '🥫' : '🦴';
+
+                return `
+                    <div class="food-item" style="${isDone ? 'opacity:0.6;' : ''}" onclick="openMemo(${i.id})">
+                        <div style="flex:1; padding-right:10px;">
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <span style="font-size: 1.1rem; flex-shrink: 0;">${icon}</span>
+                                <b style="font-size:1rem; color:${!isDone && daysLeft < 30 ? 'var(--danger)' : 'inherit'}; line-height: 1.2;">
+                                    ${i.brand}
+                                </b>
+                                <span class="status-badge" style="font-size: 9px; white-space: nowrap; background:${i.category==='can'?'#e3f2fd':'#fff3e0'}; color:${i.category==='can'?'#1976d2':'#ef6c00'}; padding: 1px 5px;">
+                                    ${i.category === 'can' ? '罐頭' : '零食'}
+                                </span>
+                            </div>
+                            ${!isDone ? `
+                            <div style="width:100%; height:4px; background:#eee; border-radius:2px; margin:8px 0;">
+                                <div style="width:${progress}%; height:100%; background:${daysLeft < 30 ? 'var(--danger)' : 'var(--secondary)'}; border-radius:2px;"></div>
+                            </div>
+                            ` : ''}
+                            <div style="font-size:10px; color:#999; margin-top: 4px;">
+                                ${isDone ? `🏁 完食日：${i.finishDate}` : `📅 效期：${i.expiry} (剩 ${daysLeft} 天)`}
+                            </div>
+                            <div style="font-size:12px; font-weight:800; color:var(--primary); margin-top:5px;">
+                                ${isDone ? '已吃完 ✨' : `剩餘：${i.remainCount} / ${i.totalCount} 份`}
+                            </div>
                         </div>
-                        
                         ${!isDone ? `
-                        <div style="width:100%; height:4px; background:#eee; border-radius:2px; margin:8px 0;">
-                            <div style="width:${progress}%; height:100%; background:${daysLeft < 30 ? 'var(--danger)' : 'var(--secondary)'}; border-radius:2px;"></div>
+                        <div style="display:flex; flex-direction:column; gap:5px;">
+                            <button class="status-badge bg-eating" style="border:none; height:32px; width:45px; justify-content:center; font-size:14px; cursor:pointer;" onclick="event.stopPropagation(); consumeTreat(${i.id}, 1)">-1</button>
+                            ${i.category === 'can' ? `<button class="status-badge" style="border:none; height:32px; width:45px; justify-content:center; font-size:14px; background:#bbdefb; color:#1976d2; cursor:pointer;" onclick="event.stopPropagation(); consumeTreat(${i.id}, 3)">-3</button>` : ''}
+                        </div>` : ''}
+                    </div>`;
+            } else {
+                const statusClass = i.status === '食用中' ? 'bg-eating' : (isDone ? 'bg-done' : 'bg-stock');
+                return `
+                    <div class="food-item" onclick="openMemo(${i.id})">
+                        <div style="flex:1;">
+                            <div style="display:flex; align-items:center; gap:8px;"><b style="font-size:1rem;">${i.brand}</b><span class="status-badge ${statusClass}">${i.status}</span></div>
+                            <div style="font-size:0.85rem; color:#777;">${i.flavor || ''} (${i.weightKg}kg)</div>
+                            <div style="font-size:10px; color:#999; margin-top:4px;">
+                                ${isDone ? `🏁 完食日：${i.finishDate}` : `📅 效期：${i.expiry}`}
+                            </div>
                         </div>
-                        ` : ''}
-
-                        <div style="font-size:10px; color:#999; margin-top: 4px;">
-                            ${isDone ? `🏁 完食日：${i.finishDate}` : `📅 效期：${i.expiry} (剩 ${daysLeft} 天)`}
-                        </div>
-                        <div style="font-size:12px; font-weight:800; color:var(--primary); margin-top:5px;">
-                            ${isDone ? '已吃完 ✨' : `剩餘：${i.remainCount} / ${i.totalCount} 份`}
-                        </div>
-                    </div>
-
-                    ${!isDone ? `
-                    <div style="display:flex; flex-direction:column; gap:5px;">
-                        <button class="status-badge bg-eating" style="border:none; height:32px; width:45px; justify-content:center; font-size:14px;" onclick="event.stopPropagation(); consumeTreat(${i.id}, 1)">-1</button>
-                        ${i.category === 'can' ? `<button class="status-badge" style="border:none; height:32px; width:45px; justify-content:center; font-size:14px; background:#bbdefb; color:#1976d2;" onclick="event.stopPropagation(); consumeTreat(${i.id}, 3)">-3</button>` : ''}
-                    </div>` : ''}
-                </div>`;
-        } 
-        
-        // --- 主食類渲染保持不變 ---
-        else {
-            const statusClass = i.status === '食用中' ? 'bg-eating' : (isDone ? 'bg-done' : 'bg-stock');
-            return `
-                <div class="food-item" onclick="openMemo(${i.id})">
-                    <div style="flex:1;">
-                        <div style="display:flex; align-items:center; gap:8px;"><b style="font-size:1rem;">${i.brand}</b><span class="status-badge ${statusClass}">${i.status}</span></div>
-                        <div style="font-size:0.85rem; color:#777;">${i.flavor || ''} (${i.weightKg}kg)</div>
-                        <div style="font-size:10px; color:#999; margin-top:4px;">
-                            ${isDone ? `🏁 完食日：${i.finishDate}` : `📅 效期：${i.expiry}`}
-                        </div>
-                    </div>
-                </div>`;
-        }
-    };
-
-    // 3. 執行分流渲染
-    document.getElementById('activeList').innerHTML = db.filter(i => i.status !== '已吃完' && !i.category).map(renderItem).join('') || '無主食庫存';
-    document.getElementById('archiveList').innerHTML = db.filter(i => i.status === '已吃完' && !i.category).slice(0, 5).map(renderItem).join('') || '無歷史紀錄';
-
-    // 點心分組渲染 (V3)
-    const currentTreats = db.filter(i => i.status !== '已吃完' && i.category);
-    let treatHtml = "";
-    const cans = currentTreats.filter(i => i.category === 'can');
-    const snacks = currentTreats.filter(i => i.category === 'snack');
-    if (cans.length) treatHtml += `<div style="font-size:12px; font-weight:800; color:#1976d2; margin:10px 0 5px 5px;">罐頭區</div>` + cans.map(renderItem).join('');
-    if (snacks.length) treatHtml += `<div style="font-size:12px; font-weight:800; color:#ef6c00; margin:15px 0 5px 5px;">零食區</div>` + snacks.map(renderItem).join('');
-    document.getElementById('treatList').innerHTML = treatHtml || '無點心庫存';
-    document.getElementById('treatArchiveList').innerHTML = db.filter(i => i.status === '已吃完' && i.category).slice(0, 5).map(renderItem).join('') || '無完食紀錄';
-    const treatHistory = db.filter(i => i.status === '已吃完' && i.category)
-                       .sort((a, b) => new Date(b.finishDate) - new Date(a.finishDate)); // 按完食日期排序
-
-    const historyContainer = document.getElementById('treatArchiveList');
-    if (historyContainer) {
-        // 渲染所有歷史紀錄（由外層 div 控制是否顯示）
-        historyContainer.innerHTML = treatHistory.map(renderItem).join('') || 
-            '<div style="text-align:center; color:#999; font-size:11px; padding:10px;">目前沒有完食紀錄</div>';
-    }
-    // 4. 更新 AI 與分析
-    updateAIRecommendation();
-    updateTreatAI();
-    runAI();
-}
-
-function updateTreatAI() {
-    // 這裡直接根據 currentTreatFilter (can 或 snack) 篩選
-    const treats = db.filter(i => i.status === '庫存' && i.category === currentTreatFilter);
-
-    const recArea = document.getElementById('treat-ai-rec');
-    if (treats.length === 0) {
-        const typeName = currentTreatFilter === 'can' ? '罐頭' : '零食';
-        recArea.innerHTML = `<div style="text-align:center; padding:15px; color:#999; font-size:12px;">目前沒有${typeName}庫存 ✨</div>`;
-        return;
-    }
-
-    // 計算壓力值並排序
-    const scored = treats.map(item => {
-            // 安全處理日期
-            const expStr = item.expiry ? item.expiry.replace(/\//g, '-') : "";
-            const targetDate = new Date(expStr);
-            
-            let daysLeft = 999;
-            if (!isNaN(targetDate.getTime())) {
-                daysLeft = (targetDate - new Date()) / 86400000;
+                    </div>`;
             }
+        };
 
-            const pressure = item.remainCount / Math.max(daysLeft, 1);
-            return { item, pressure, daysLeft };
-        }).sort((a, b) => b.pressure - a.pressure);
+        document.getElementById('activeList').innerHTML = db.filter(i => i.status !== '已吃完' && !i.category).map(renderItem).join('') || '無主食庫存';
+        document.getElementById('archiveList').innerHTML = db.filter(i => i.status === '已吃完' && !i.category).slice(0, 5).map(renderItem).join('') || '無歷史紀錄';
 
-    // 渲染 Top 3 (剩下的渲染代碼與之前相同)
-    let html = `<div style="display: flex; flex-direction: column; gap: 10px;">`;
-    scored.slice(0, 3).forEach((entry) => {
-        const isUrgent = entry.daysLeft < 45 || entry.pressure > 0.4;
-        const color = isUrgent ? '#ff5252' : '#7986cb';
-        const icon = currentTreatFilter === 'can' ? '🥫' : '🦴';
-        
-        html += `
-            <div style="background: rgba(255, 247, 5, 0.05); padding: 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div onclick="scrollToTreat(${entry.item.id})" style="flex: 1; cursor: pointer;">
-                        <b style="font-size: 14px; display:block; margin-bottom:2px;">${icon} ${entry.item.brand}</b>
-                        <span style="font-size: 11px; color: #999;">效期剩 ${Math.round(entry.daysLeft)} 天 / 剩 ${entry.item.remainCount} 份</span>
-                    </div>
-                    <div style="text-align:right;">
-                        <span style="font-size: 10px; background: ${isUrgent ? '#ffebee' : '#f0f2f5'}; color: ${color}; padding: 2px 6px; border-radius: 4px; font-weight:800;">
-                            ${isUrgent ? '優先消耗' : '建議'}
-                        </span>
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f9f9f9;">
-                    <button onclick="consumeTreat(${entry.item.id}, 1)" style="border: 1px solid #eee; background: #fff; color: #666; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700;">-1</button>
-                    ${currentTreatFilter === 'can' ? `<button onclick="consumeTreat(${entry.item.id}, 3)" style="border: 1px solid #e3f2fd; background: #e3f2fd; color: #1976d2; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 700;">-3</button>` : ''}
-                    <button onclick="openMemo(${entry.item.id})" style="border: 1px solid #eee; background: #fff; color: #aaa; font-size: 11px; padding: 4px 8px; border-radius: 6px;">詳情</button>
-                </div>
-            </div>
-        `;
-    });
-    recArea.innerHTML = html + `</div>`;
-}
+        const currentTreats = db.filter(i => i.status !== '已吃完' && i.category);
+        let treatHtml = "";
+        const cans = currentTreats.filter(i => i.category === 'can');
+        const snacks = currentTreats.filter(i => i.category === 'snack');
+        if (cans.length) treatHtml += `<div style="font-size:12px; font-weight:800; color:#1976d2; margin:10px 0 5px 5px;">罐頭區</div>` + cans.map(renderItem).join('');
+        if (snacks.length) treatHtml += `<div style="font-size:12px; font-weight:800; color:#ef6c00; margin:15px 0 5px 5px;">零食區</div>` + snacks.map(renderItem).join('');
+        document.getElementById('treatList').innerHTML = treatHtml || '無點心庫存';
 
-// 輔助跳轉
-function scrollToTreat(id) {
-    const el = document.querySelector(`[onclick*="openMemo(${id})"]`);
-    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.background = "#fff9c4"; setTimeout(()=>el.style.background="", 1500); }
-}
+        const treatHistory = db.filter(i => i.status === '已吃完' && i.category)
+            .sort((a, b) => new Date(b.finishDate) - new Date(a.finishDate));
+        const historyContainer = document.getElementById('treatArchiveList');
+        if (historyContainer) {
+            historyContainer.innerHTML = treatHistory.map(renderItem).join('') ||
+                '<div style="text-align:center; color:#999; font-size:11px; padding:10px;">目前沒有完食紀錄</div>';
+        }
+
+        updateAIRecommendation();
+        updateTreatAI();
+        runAI();
+    }
+
+    function scrollToTreat(id) {
+        const el = document.querySelector(`[onclick*="openMemo(${id})"]`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.background = "#fff9c4";
+            setTimeout(() => el.style.background = "", 1500);
+        }
+    }
 
     function addEntry() {
         const brand = document.getElementById('brand').value.trim();
         const weight = parseFloat(document.getElementById('weight').value);
         const expiry = document.getElementById('expiry').value;
-        if(!brand || isNaN(weight) || expiry.length < 10) return alert("資訊不完整");
+        if (!brand || isNaN(weight) || expiry.length < 10) return alert("資訊不完整");
         const check = isValidDateCheck(expiry);
         if (expiry !== "" && !check.valid) {
             return alert("⚠️ 效期錯誤：[" + expiry + "] 是一個不存在的日期，請修正後再存檔。");
         }
         const weightKg = (document.getElementById('unit').value === 'lb') ? (weight * 0.453592).toFixed(2) : weight;
-        db.push({ id: Date.now(), brand, flavor: document.getElementById('flavor').value.trim(), weightKg: parseFloat(weightKg), price: document.getElementById('price').value||0, mfgDate: document.getElementById('mfgDate').value, expiry, status: '庫存', memo: "" });
+        db.push({
+            id: Date.now(),
+            brand,
+            flavor: document.getElementById('flavor').value.trim(),
+            weightKg: parseFloat(weightKg),
+            price: document.getElementById('price').value || 0,
+            mfgDate: document.getElementById('mfgDate').value,
+            expiry,
+            status: '庫存',
+            memo: ""
+        });
         saveAndRender();
         ['brand', 'flavor', 'weight', 'price', 'mfgDate', 'expiry'].forEach(id => document.getElementById(id).value = '');
     }
 
-let isTreatArchiveExpanded = false; // 記錄點心紀錄是否展開
-
-function toggleTreatArchive() {
-    isTreatArchiveExpanded = !isTreatArchiveExpanded;
-    const list = document.getElementById('treatArchiveList');
-    const btn = document.getElementById('treat-archive-toggle');
-    
-    if (isTreatArchiveExpanded) {
-        list.style.display = 'block';
-        btn.innerText = '折疊';
-    } else {
-        list.style.display = 'none';
-        btn.innerText = '展開';
+    function toggleTreatArchive() {
+        isTreatArchiveExpanded = !isTreatArchiveExpanded;
+        const list = document.getElementById('treatArchiveList');
+        const btn = document.getElementById('treat-archive-toggle');
+        if (isTreatArchiveExpanded) {
+            list.style.display = 'block';
+            btn.innerText = '折疊';
+        } else {
+            list.style.display = 'none';
+            btn.innerText = '展開';
+        }
     }
-}
 
-function clearTreatHistory() {
-    if (confirm('確定要永久刪除所有點心完食紀錄嗎？此動作無法復原。')) {
-        // 篩選掉所有已吃完且有類別（點心）的項目
-        db = db.filter(i => !(i.status === '已吃完' && i.category));
-        saveAndRender();
-        alert('已清除紀錄');
+    function clearTreatHistory() {
+        if (confirm('確定要永久刪除所有點心完食紀錄嗎？此動作無法復原。')) {
+            db = db.filter(i => !(i.status === '已吃完' && i.category));
+            saveAndRender();
+            alert('已清除紀錄');
+        }
     }
-}
-
 
     function markAsOpen() {
         const id = document.getElementById('stockSelect').value;
-        if(!id) return alert("請選擇庫存");
+        if (!id) return alert("請選擇庫存");
         let openStr = document.getElementById('openDate').value || getTodayStr();
-        db.forEach(i => { if(i.status === '食用中' && !i.category) { i.status = '已吃完'; i.finishDate = openStr; } });
+        db.forEach(i => { if (i.status === '食用中' && !i.category) { i.status = '已吃完'; i.finishDate = openStr; } });
         const idx = db.findIndex(i => i.id == id);
-        db[idx].status = '食用中'; db[idx].openDate = openStr;
+        db[idx].status = '食用中';
+        db[idx].openDate = openStr;
         const days = (db[idx].weightKg * 1000) / getDailyUsage();
         const fDate = new Date(openStr.replace(/\//g, '-'));
         fDate.setDate(fDate.getDate() + Math.round(days));
-        db[idx].finishDate = `${fDate.getFullYear()}/${String(fDate.getMonth()+1).padStart(2,'0')}/${String(fDate.getDate()).padStart(2,'0')}`;
+        db[idx].finishDate = `${fDate.getFullYear()}/${String(fDate.getMonth() + 1).padStart(2, '0')}/${String(fDate.getDate()).padStart(2, '0')}`;
         saveAndRender();
     }
 
-function openMemo(id) {
-    const item = db.find(i => i.id == id);
-    if (!item) return;
+    function openMemo(id) {
+        const item = db.find(i => i.id == id);
+        if (!item) return;
 
-    // --- 核心：確保編輯 UI 是顯示狀態 ---
-    toggleEditFields(true); 
-    
-    const modal = document.getElementById('memoModal');
-    document.getElementById('modalTitle').innerText = item.brand;
-    document.getElementById('modalSubTitle').innerText = "編輯品項資訊";
-    
-    // 填入資料
-    document.getElementById('edit-brand-flavor').value = item.category ? item.brand : `${item.brand} ${item.flavor || ''}`;
-    document.getElementById('edit-expiry').value = item.expiry;
-    document.getElementById('memoInput').value = item.memo || "";
-    document.getElementById('memoInput').style.height = "55px"; // 恢復短框
+        toggleEditFields(true);
 
-    // 點心類別判斷 (數量)
-    const countSector = document.getElementById('edit-count-sector');
-    if (item.category) {
-        countSector.style.display = 'block';
-        document.getElementById('edit-remain').value = item.remainCount;
-    } else {
-        countSector.style.display = 'none';
-    }
+        const modal = document.getElementById('memoModal');
+        document.getElementById('modalTitle').innerText = item.brand;
+        document.getElementById('modalSubTitle').innerText = "編輯品項資訊";
 
-    document.getElementById('deleteBtn').style.display = 'block';
-    document.getElementById('modalSaveBtn').innerText = "儲存修改";
+        document.getElementById('edit-brand-flavor').value = item.category ? item.brand : `${item.brand} ${item.flavor || ''}`.trim();
+        document.getElementById('edit-expiry').value = item.expiry;
+        document.getElementById('memoInput').value = item.memo || "";
+        document.getElementById('memoInput').style.height = "55px";
 
-    // 儲存按鈕：更新邏輯
-    document.getElementById('modalSaveBtn').onclick = function() {
-        item.expiry = document.getElementById('edit-expiry').value;
-        item.memo = document.getElementById('memoInput').value;
+        const countSector = document.getElementById('edit-count-sector');
         if (item.category) {
-            item.brand = document.getElementById('edit-brand-flavor').value;
-            item.remainCount = parseInt(document.getElementById('edit-remain').value) || 0;
-            if (item.remainCount > 0) item.status = '庫存';
-        }
-        saveAndRender();
-        closeModal();
-    };
-
-    modal.style.display = 'flex';
-}
-    
-  function openRestoreModal() {
-    // --- 核心：隱藏編輯 UI ---
-    toggleEditFields(false); 
-
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSubTitle = document.getElementById('modalSubTitle');
-    const memoInput = document.getElementById('memoInput');
-    const modalSaveBtn = document.getElementById('modalSaveBtn');
-    
-    modalTitle.innerText = "⚙️ 系統還原中心";
-    modalSubTitle.innerText = "請清空後貼上 JSON 代碼";
-    
-    memoInput.value = ""; 
-    memoInput.style.height = "200px"; // 變大框
-    
-    document.getElementById('deleteBtn').style.display = 'none';
-    
-    // 工具列處理 (清空/貼上)
-    const oldTools = document.getElementById('modal-tools');
-    if (oldTools) oldTools.remove();
-    const toolBar = document.createElement('div');
-    toolBar.id = 'modal-tools';
-    toolBar.style = "display:flex; gap:10px; margin:10px 0;";
-    toolBar.innerHTML = `
-        <button class="btn" style="background:#eee; flex:1; font-size:12px;" onclick="document.getElementById('memoInput').value=''">清空</button>
-        <button class="btn" style="background:#e8eaf6; color:var(--primary); flex:1; font-size:12px;" onclick="pasteToModal()">貼上</button>
-    `;
-    memoInput.parentNode.insertBefore(toolBar, memoInput.nextSibling);
-
-    modalSaveBtn.innerText = "執行還原";
-    modalSaveBtn.onclick = function() {
-    try {
-        const parsed = JSON.parse(memoInput.value.trim());
-        if(Array.isArray(parsed)) {
-            if(confirm("確定要覆蓋現有數據嗎？")) { 
-                db = parsed; 
-                saveAndRender(); 
-                closeModal(); 
-                // --- 加入這行提醒 ---
-                alert("✅ 數據已成功匯入！"); 
-            }
+            countSector.style.display = 'block';
+            document.getElementById('edit-remain').value = item.remainCount;
         } else {
-            alert("格式錯誤：匯入內容必須是陣列 (Array)");
+            countSector.style.display = 'none';
         }
-    } catch(e) { 
-        alert("解析失敗：請確保貼上的是正確的 JSON 格式"); 
+
+        const deleteBtn = document.getElementById('deleteBtn');
+        deleteBtn.style.display = 'block';
+        deleteBtn.onclick = function() {
+            if (confirm(`確定要刪除「${item.brand}」嗎？`)) {
+                db = db.filter(i => i.id != id);
+                saveAndRender();
+                closeModal();
+            }
+        };
+
+        document.getElementById('modalSaveBtn').innerText = "儲存修改";
+        document.getElementById('modalSaveBtn').onclick = function() {
+            const nextExpiry = document.getElementById('edit-expiry').value.trim();
+            if (nextExpiry) {
+                const check = isValidDateCheck(nextExpiry);
+                if (!check.valid) {
+                    return alert("⚠️ 效期格式錯誤，請輸入正確的 YYYY/MM/DD 日期");
+                }
+            }
+            item.expiry = nextExpiry;
+            item.memo = document.getElementById('memoInput').value;
+            if (item.category) {
+                item.brand = document.getElementById('edit-brand-flavor').value.trim() || item.brand;
+                item.remainCount = Math.max(0, parseInt(document.getElementById('edit-remain').value, 10) || 0);
+                if (item.remainCount > 0) item.status = '庫存';
+                else {
+                    item.status = '已吃完';
+                    if (!item.finishDate) item.finishDate = getTodayStr();
+                }
+            }
+            saveAndRender();
+            closeModal();
+        };
+
+        modal.style.display = 'flex';
     }
-};
 
-    document.getElementById('memoModal').style.display = 'flex';
-}
+    async function pasteToModal() {
+        const memoInput = document.getElementById('memoInput');
+        if (!memoInput) return;
+        try {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    memoInput.value = text;
+                    return;
+                }
+            }
+            memoInput.focus();
+            alert("請長按輸入框選擇「貼上」JSON 資料");
+        } catch (err) {
+            memoInput.focus();
+            alert("無法直接讀取剪貼簿，請長按輸入框手動貼上");
+        }
+    }
 
-function toggleEditFields(show) {
-    // 這裡列出所有在還原時需要「消失」的編輯欄位
-    const fields = [
-        document.getElementById('edit-brand-flavor'),
-        document.getElementById('edit-expiry'),
-        document.getElementById('edit-remain'),
-        document.getElementById('edit-count-sector')
-    ];
-    
-    // 還有它們對應的 Label
-    const labels = document.querySelectorAll('#memoModal label');
+    function openRestoreModal() {
+        toggleEditFields(false);
 
-    const displayVal = show ? '' : 'none';
-    fields.forEach(f => { if(f) f.style.display = displayVal; });
-    labels.forEach(l => { l.style.display = displayVal; });
-    
-    // 如果是隱藏模式，也要把工具列移除（避免正常編輯時出現）
-    if (show) {
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubTitle = document.getElementById('modalSubTitle');
+        const memoInput = document.getElementById('memoInput');
+        const modalSaveBtn = document.getElementById('modalSaveBtn');
+
+        modalTitle.innerText = "⚙️ 系統還原中心";
+        modalSubTitle.innerText = "請清空後貼上 JSON 代碼";
+
+        memoInput.value = "";
+        memoInput.style.height = "200px";
+
+        document.getElementById('deleteBtn').style.display = 'none';
+
         const oldTools = document.getElementById('modal-tools');
         if (oldTools) oldTools.remove();
+        const toolBar = document.createElement('div');
+        toolBar.id = 'modal-tools';
+        toolBar.style = "display:flex; gap:10px; margin:10px 0;";
+        toolBar.innerHTML = `
+            <button type="button" class="btn" style="background:#eee; flex:1; font-size:12px;" onclick="document.getElementById('memoInput').value=''">清空</button>
+            <button type="button" class="btn" style="background:#e8eaf6; color:var(--primary); flex:1; font-size:12px;" onclick="pasteToModal()">貼上</button>
+        `;
+        memoInput.parentNode.insertBefore(toolBar, memoInput.nextSibling);
+
+        modalSaveBtn.innerText = "執行還原";
+        modalSaveBtn.onclick = function() {
+            try {
+                const parsed = JSON.parse(memoInput.value.trim());
+                if (Array.isArray(parsed)) {
+                    if (confirm("確定要覆蓋現有數據嗎？")) {
+                        db = parsed;
+                        saveAndRender();
+                        closeModal();
+                        alert("✅ 數據已成功匯入！");
+                    }
+                } else {
+                    alert("格式錯誤：匯入內容必須是陣列 (Array)");
+                }
+            } catch (e) {
+                alert("解析失敗：請確保貼上的是正確的 JSON 格式");
+            }
+        };
+
+        document.getElementById('memoModal').style.display = 'flex';
     }
-}
 
-// 修改原本的 closeModal
-function closeModal() {
-    document.getElementById('memoModal').style.display = 'none';
-}
+    function toggleEditFields(show) {
+        const fields = [
+            document.getElementById('edit-brand-flavor'),
+            document.getElementById('edit-expiry'),
+            document.getElementById('edit-remain'),
+            document.getElementById('edit-count-sector')
+        ];
+        const labels = document.querySelectorAll('#memoModal label');
+        const displayVal = show ? '' : 'none';
+        fields.forEach(f => { if (f) f.style.display = displayVal; });
+        labels.forEach(l => { l.style.display = displayVal; });
 
-
-function closeRestoreModal() {
-    document.getElementById('restoreModal').style.display = 'none';
-}
-
-function processRestore() {
-    const rawData = document.getElementById('restoreInput').value.trim();
-    if (!rawData) return alert("請貼上代碼");
-
-    try {
-        const parsed = JSON.parse(rawData);
-        if (Array.isArray(parsed) && confirm("確定要覆蓋現有數據嗎？")) {
-            db = parsed;
-            saveAndRender();
-            closeRestoreModal();
-            alert("還原成功！");
-        } else {
-            alert("格式不正確");
+        if (show) {
+            const oldTools = document.getElementById('modal-tools');
+            if (oldTools) oldTools.remove();
         }
-    } catch (e) {
-        alert("解析失敗，請確認代碼完整性");
     }
-}
 
-function runAI() {
-    // 1. 取得平均日用量，確保為數字，避免除以 0
-    const dailyG = Math.max(1, Math.round(getDailyUsage())); 
-    document.getElementById('ai-avg-usage-v2').innerText = dailyG;
-
-    // 2. 計算總剩餘公斤數
-    // 使用 Number() 強制轉換，確保加總過程不會變成字串相加
-    const rawTotalKg = db
-        .filter(i => i.status !== '已吃完')
-        .reduce((acc, i) => {
-            const rem = getDynamicRemaining(i, dailyG);
-            return acc + (Number(rem) || 0);
-        }, 0);
-
-    // 3. 關鍵修正：確保 totalKg 一定是數字型態
-    const totalKg = Number(rawTotalKg) || 0;
-    
-    // 現在可以安全地使用 toFixed(2) 了
-    const weightDisplay = document.getElementById('ai-weight-display');
-    if (weightDisplay) {
-        weightDisplay.innerText = totalKg.toFixed(2) + " kg";
+    function closeModal() {
+        document.getElementById('memoModal').style.display = 'none';
     }
-    // 4. 計算預計吃完的天數
-    const totalDays = Math.round((totalKg * 1000) / dailyG) || 0;
-    document.getElementById('ai-total-kg').innerText = totalKg.toFixed(2) + " kg";
-    
-    const fDate = new Date(); 
-    fDate.setDate(fDate.getDate() + totalDays);
-    
-    document.getElementById('ai-finish-date-big').innerText = 
-        `${fDate.getFullYear()}/${String(fDate.getMonth()+1).padStart(2,'0')}/${String(fDate.getDate()).padStart(2,'0')}`;
-    
-    document.getElementById('ai-days-left-tag').innerText = totalDays;
-    
-    // 5. 更新進度條
-    const progressBar = document.getElementById('ai-progress-bar');
-    if (progressBar) {
-        progressBar.style.width = Math.min(100, (totalDays / 60) * 100) + "%";
-    }
-    
-    // 6. 目標日期補貨分析
-    const targetInput = document.getElementById('ai-target-date');
-    const refillGap = document.getElementById('ai-refill-gap');
 
-    // 💡 修正點：檢查 targetInput 是否存在，且使用 targetInput.value 而不是 item.expiry
-    if(targetInput && targetInput.value.length >= 10 && refillGap) {
-        const rawVal = targetInput.value;
-        const formattedDate = rawVal.replace(/\//g, '-');
-        const targetDate = new Date(formattedDate);
-        
-        // 守門員檢查：確保輸入的是有效日期
-        const parts = formattedDate.split('-');
-        const y = parseInt(parts[0]);
-        const m = parseInt(parts[1]);
-        const d = parseInt(parts[2]);
-        const testDate = new Date(y, m - 1, d);
+    function runAI() {
+        const dailyG = Math.max(1, Math.round(getDailyUsage()));
+        document.getElementById('ai-avg-usage-v2').innerText = dailyG;
 
-        if (isNaN(targetDate.getTime()) || testDate.getMonth() !== m - 1) {
-            refillGap.innerHTML = "<span style='color:#ff5252;'>日期格式無效</span>";
-            return;
+        const rawTotalKg = db
+            .filter(i => i.status !== '已吃完' && !i.category)
+            .reduce((acc, i) => {
+                const rem = getDynamicRemaining(i, dailyG);
+                return acc + (Number(rem) || 0);
+            }, 0);
+
+        const totalKg = Number(rawTotalKg) || 0;
+        const weightDisplay = document.getElementById('ai-weight-display');
+        if (weightDisplay) {
+            weightDisplay.innerText = totalKg.toFixed(2) + " kg";
         }
 
-        const daysToTarget = (targetDate - new Date()) / 86400000;
-        const requiredKg = (daysToTarget * dailyG) / 1000;
-        
-        // totalKg 是在 runAI 前半段算出來的總量
-        const gap = (requiredKg - totalKg).toFixed(2);
-        refillGap.innerHTML = gap > 0 ? `尚差 <b style="color:#ff5252;">${gap}</b> kg` : "✅ 庫存充足！";
+        const totalDays = Math.round((totalKg * 1000) / dailyG) || 0;
+        document.getElementById('ai-total-kg').innerText = totalKg.toFixed(2) + " kg";
+
+        const fDate = new Date();
+        fDate.setDate(fDate.getDate() + totalDays);
+        document.getElementById('ai-finish-date-big').innerText =
+            `${fDate.getFullYear()}/${String(fDate.getMonth() + 1).padStart(2, '0')}/${String(fDate.getDate()).padStart(2, '0')}`;
+        document.getElementById('ai-days-left-tag').innerText = totalDays;
+
+        const progressBar = document.getElementById('ai-progress-bar');
+        if (progressBar) {
+            progressBar.style.width = Math.min(100, (totalDays / 60) * 100) + "%";
+        }
+
+        const targetInput = document.getElementById('ai-target-date');
+        const refillGap = document.getElementById('ai-refill-gap');
+        if (targetInput && targetInput.value.length >= 10 && refillGap) {
+            const rawVal = targetInput.value;
+            const formattedDate = rawVal.replace(/\//g, '-');
+            const targetDate = new Date(formattedDate);
+            const parts = formattedDate.split('-');
+            const m = parseInt(parts[1], 10);
+            const d = parseInt(parts[2], 10);
+            const testDate = new Date(parseInt(parts[0], 10), m - 1, d);
+
+            if (isNaN(targetDate.getTime()) || testDate.getMonth() !== m - 1) {
+                refillGap.innerHTML = "<span style='color:#ff5252;'>日期格式無效</span>";
+                return;
+            }
+
+            const daysToTarget = (targetDate - new Date()) / 86400000;
+            const requiredKg = (daysToTarget * dailyG) / 1000;
+            const gap = (requiredKg - totalKg).toFixed(2);
+            refillGap.innerHTML = gap > 0 ? `尚差 <b style="color:#ff5252;">${gap}</b> kg` : "✅ 庫存充足！";
+        }
     }
-}
-    function exportData() { 
-    // JSON.stringify 的第三個參數 '2' 代表縮排 2 個空格
-    const prettyJSON = JSON.stringify(db, null, 2); 
-    
-    navigator.clipboard.writeText(prettyJSON).then(() => {
-        alert("已複製格式化 JSON");
-    }); 
-}
+
+    function exportData() {
+        const prettyJSON = JSON.stringify(db, null, 2);
+        navigator.clipboard.writeText(prettyJSON).then(() => {
+            alert("已複製格式化 JSON");
+        });
+    }
+
     function exportCSV() {
         let csv = "\ufeff狀態,品牌,品項,重量,價格,製造日期,有效期\n";
-        db.forEach(i => csv += `"${i.status}","${i.brand}","${i.flavor}","${i.weightKg}","${i.price}","${i.mfgDate||''}","${i.expiry}"\n`);
-        const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); link.download = `records.csv`; link.click();
+        db.forEach(i => csv += `"${i.status}","${i.brand}","${i.flavor || ''}","${i.weightKg}","${i.price || 0}","${i.mfgDate || ''}","${i.expiry}"\n`);
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        link.download = `records.csv`;
+        link.click();
     }
+
     document.getElementById('openDate').value = getTodayStr();
     saveAndRender();
 </script>
